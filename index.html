@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Haji Group - Service Request</title>
+  <meta name="description" content="Haji Group - Your Trusted Technical Partner since 1980">
+  <style>
+    :root {
+      --primary: #00b4ff;
+      --primary-dark: #0090cc;
+      --bg: #070b12;
+      --card: #0f1623;
+      --text: #e8edf5;
+      --muted: #8b9bb4;
+      --border: #1c2738;
+      --success: #10b981;
+      --danger: #ef4444;
+      --glow: rgba(0, 180, 255, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Noto Naskh Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 14px;
+      background-image:
+        radial-gradient(ellipse at top, rgba(0, 100, 180, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at bottom, rgba(0, 60, 120, 0.08) 0%, transparent 50%);
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    .lang-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover { border-color: var(--primary); }
+    .lang-btn.active {
+      border-color: var(--primary);
+      background: rgba(0, 180, 255, 0.12);
+      box-shadow: 0 0 14px var(--glow);
+    }
+    .flag {
+      width: 26px;
+      height: 18px;
+      border-radius: 3px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    header { text-align: center; margin-bottom: 26px; }
+    .logo-wrap {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--primary);
+      box-shadow: 0 0 24px var(--glow), 0 0 60px rgba(0, 120, 200, 0.15);
+      background: #000;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    h1 {
+      font-size: 1.75rem;
+      color: #fff;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+    .established {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .tagline {
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: #0a101a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.12);
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .required { color: var(--danger); }
+    .service-group { margin-bottom: 18px; }
+    .service-group h3 {
+      font-size: 0.98rem;
+      color: #fff;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .service-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .service-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0a101a;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .service-option:hover { border-color: var(--primary); background: #0d1520; }
+    .service-option input {
+      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .service-option span { font-size: 0.93rem; }
+    .photo-section {
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .photo-header {
+      background: #0a101a;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.93rem;
+      user-select: none;
+    }
+    .photo-header:hover { background: #0f1828; }
+    .photo-body {
+      display: none;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .photo-body.open { display: block; }
+    .photo-body input[type="file"] {
+      width: 100%;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .chevron {
+      transition: transform 0.2s;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .chevron.open { transform: rotate(180deg); }
+    .location-note {
+      font-size: 0.84rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      background: rgba(0, 180, 255, 0.07);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 180, 255, 0.18);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #00b4ff, #0077b3);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      margin-top: 6px;
+      letter-spacing: 0.3px;
+    }
+    .submit-btn:hover { opacity: 0.92; }
+    .submit-btn:active { transform: scale(0.985); }
+    .summary {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--success);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 16px;
+    }
+    .summary h2 {
+      color: var(--success);
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+    }
+    .summary-item {
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .summary-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 2px;
+    }
+    .summary-value { font-size: 0.98rem; color: #fff; }
+    .summary-value ul {
+      padding-inline-start: 18px;
+      margin-top: 4px;
+    }
+    .summary-value li { margin-bottom: 3px; }
+    .wa-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 16px;
+      transition: opacity 0.2s;
+    }
+    .wa-btn:hover { opacity: 0.9; }
+    .new-request-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .contact-info {
+      text-align: center;
+      margin-top: 22px;
+      padding: 16px;
+      background: rgba(0, 180, 255, 0.06);
+      border-radius: 12px;
+      border: 1px solid rgba(0, 180, 255, 0.15);
+    }
+    .contact-info a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-info p { margin-bottom: 4px; }
+    [dir="rtl"] .service-option { flex-direction: row-reverse; }
+    [dir="rtl"] .photo-header { flex-direction: row-reverse; }
+    @media (max-width: 480px) {
+      .logo-wrap { width: 140px; height: 140px; }
+      h1 { font-size: 1.45rem; }
+      .card { padding: 16px; }
+      body { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-switcher">
+      <button type="button" class="lang-btn active" data-lang="ku" onclick="setLang('ku')">
+        <img class="flag" src="https://flagcdn.com/w40/iq-kr.png" alt="Kurdistan"
+             onerror="this.src='https://flagcdn.com/w40/iq.png'">
+        <span>کوردی</span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">
+        <img class="flag" src="https://flagcdn.com/w40/gb.png" alt="UK">
+        <span>English</span>
+      </button>
+      <button type="button" class="lang-btn" data-lang="ar" onclick="setLang('ar')">
+        <img class="flag" src="https://flagcdn.com/w40/iq.png" alt="Iraq">
+        <span>العربية</span>
+      </button>
+    </div>
+
+    <header>
+      <div class="logo-wrap">
+        <img src="logo.jpg" alt="Haji Group">
+      </div>
+      <h1 id="t-company">حاجی گروپ</h1>
+      <p class="established" id="t-established">دامەزراوەی حاجی گروپ لە ساڵی ١٩٨٠وە دامەزراوە و خزمەت دەکات</p>
+      <p class="tagline" id="t-tagline">هاوبەشی تەکنیکی متمانەپێکراوت</p>
+    </header>
+
+    <form id="requestForm" onsubmit="return handleSubmit(event)">
+      <div class="card">
+        <h2 id="t-personal">زانیاری کەسی</h2>
+        <label for="fullName"><span id="t-name">ناوی تەواو</span> <span class="required">*</span></label>
+        <input type="text" id="fullName" name="fullName" required autocomplete="name">
+        <label for="phone"><span id="t-phone">ژمارەی مۆبایل</span> <span class="required">*</span></label>
+        <input type="tel" id="phone" name="phone" required placeholder="07xxxxxxxxx" autocomplete="tel">
+        <label for="location"><span id="t-location">شوێن / لۆکەیشن</span> <span class="required">*</span></label>
+        <div class="location-note" id="t-location-note">
+          تکایە لە گووگڵ ماپ شوێنەکەت کۆپی بکە و لێرە دایبنێ. بەبێ لۆکەیشن ناتوانیت داواکاری بنێریت.
+        </div>
+        <textarea id="location" name="location" required placeholder="https://maps.google.com/..." rows="3"></textarea>
+      </div>
+
+      <div class="card">
+        <h2 id="t-services">بەشەکانی داواکردن</h2>
+        <div class="service-group">
+          <h3 id="t-electrical">⚡ کارەبایی</h3>
+          <div class="service-options">
+            <label class="service-option"><input type="checkbox" name="services" value="electrical_siemens"><span id="t-s1">سیستەمی کارەبایی سیمنس</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="electrical_pipe"><span id="t-s2">سیستەمی کارەبایی بۆڕی</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="electrical_halfpipe"><span id="t-s3">سیستەمی کارەبایی نیوە بۆڕی و سیمنس</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="electrical_smarthome"><span id="t-s4">سیستەمی سمارت هۆم</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="electrical_earthing"><span id="t-s5">سیستەمی ئەرزی و بروسکە</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="electrical_problem"><span id="t-s6">کێشەم هەیە لە کارەبایاتی شوێنەکەم</span></label>
+          </div>
+        </div>
+        <div class="service-group">
+          <h3 id="t-solar">☀️ وزەی خۆر</h3>
+          <div class="service-options">
+            <label class="service-option"><input type="checkbox" name="services" value="solar_install"><span id="t-s7">دانانی سیستەمی وزەی خۆر</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="solar_inverter"><span id="t-s8">بەستنی سیستەمی ئینڤێنتەر و پاتری</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="solar_problem"><span id="t-s9">کێشەم هەیە لە سیستەمی وزەی خۆرەکەم</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="solar_battery"><span id="t-s10">پاتری یان ئینڤێنتەرەکەم ئیش ناکات</span></label>
+          </div>
+        </div>
+        <div class="service-group">
+          <h3 id="t-camera">📷 کامیرا</h3>
+          <div class="service-options">
+            <label class="service-option"><input type="checkbox" name="services" value="camera_ip"><span id="t-s11">دانانی کامیرا بە سیستەمی IP</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="camera_coc"><span id="t-s12">دانانی کامیرا بە سیستەمی Coc cell</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="camera_hiphone"><span id="t-s13">دانانی کامیرای Hi Phone</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="camera_problem"><span id="t-s14">کامیراکانم ئیش ناکات</span></label>
+          </div>
+        </div>
+        <div class="service-group">
+          <h3 id="t-internet">🌐 ئینتەرنێت</h3>
+          <div class="service-options">
+            <label class="service-option"><input type="checkbox" name="services" value="internet_install"><span id="t-s15">دانانی سیستەمی ئینتەرنێت</span></label>
+          </div>
+        </div>
+        <div class="service-group">
+          <h3 id="t-fire">🧯 ئاگر کوژێنەوە</h3>
+          <div class="service-options">
+            <label class="service-option"><input type="checkbox" name="services" value="fire_install"><span id="t-s16">دانانی سیستەمی ئەلەرم و ئاگر</span></label>
+            <label class="service-option"><input type="checkbox" name="services" value="fire_problem"><span id="t-s17">سیستەمی ئەلەرم و ئاگر ئیش ناکات</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="t-photos">وێنەی ئیشەکان</h2>
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;" id="t-photos-note">
+          ئەگەر وێنەیەکت هەیە، لە خوارەوە بەشەکان بکەرەوە و وێنەکە بار بکە.
+        </p>
+        <div class="photo-section">
+          <div class="photo-header" onclick="togglePhoto(this)">
+            <span id="t-p1">بەستانی کارەبا – بەشی سەرەتا</span>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="photo-body">
+            <input type="file" name="photo_electrical_start" accept="image/*" multiple>
+          </div>
+        </div>
+        <div class="photo-section">
+          <div class="photo-header" onclick="togglePhoto(this)">
+            <span id="t-p2">بەستانی کارەبا – بەشی دوایی</span>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="photo-body">
+            <input type="file" name="photo_electrical_end" accept="image/*" multiple>
+          </div>
+        </div>
+        <div class="photo-section">
+          <div class="photo-header" onclick="togglePhoto(this)">
+            <span id="t-p3">بەستانی بۆردی کارەبا</span>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="photo-body">
+            <input type="file" name="photo_board" accept="image/*" multiple>
+          </div>
+        </div>
+        <div class="photo-section">
+          <div class="photo-header" onclick="togglePhoto(this)">
+            <span id="t-p4">بەستانی پانێڵ و ئینڤێنتەر و پاتری</span>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="photo-body">
+            <input type="file" name="photo_panel" accept="image/*" multiple>
+          </div>
+        </div>
+        <div class="photo-section">
+          <div class="photo-header" onclick="togglePhoto(this)">
+            <span id="t-p5">بەستانی کامیرا</span>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="photo-body">
+            <input type="file" name="photo_camera" accept="image/*" multiple>
+          </div>
+        </div>
+        <div class="photo-section">
+          <div class="photo-header" onclick="togglePhoto(this)">
+            <span id="t-p6">بەستانی ئەلەرم و ئاگر</span>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="photo-body">
+            <input type="file" name="photo_fire" accept="image/*" multiple>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="t-notes">تێبینی زیادە</h2>
+        <label for="notes" id="t-notes-label">هەر شتێکی تر دەتەوێت پێمان بڵێیت</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="t-submit">ناردنی داواکاری</button>
+    </form>
+
+    <div class="summary" id="summary">
+      <h2 id="t-summary-title">داواکاریەکەت ئامادەیە ✓</h2>
+      <div id="summaryContent"></div>
+      <a class="wa-btn" id="waLink" href="#" target="_blank" rel="noopener">
+        💬 <span id="t-wa-btn">ناردن بۆ واتسئەپ</span>
+      </a>
+      <button type="button" class="new-request-btn" id="t-new" onclick="resetForm()">داواکاری نوێ</button>
+      <p style="margin-top:14px;color:var(--muted);font-size:0.88rem;text-align:center;" id="t-summary-note">
+        دوگمەی واتسئەپ دابگرە بۆ ناردنی داواکاریەکە بۆ حاجی گروپ.
+      </p>
+    </div>
+
+    <div class="contact-info">
+      <p id="t-contact" style="font-weight:600;margin-bottom:8px;">پەیوەندی</p>
+      <p>📱 <a href="tel:07508163030">0750 816 3030</a></p>
+      <p>💬 <a href="https://wa.me/9647508163030" target="_blank" rel="noopener">WhatsApp: 0750 816 3030</a></p>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '9647508163030';
+
+    const T = {
+      ku: {
+        dir: 'rtl',
+        company: 'حاجی گروپ',
+        established: 'دامەزراوەی حاجی گروپ لە ساڵی ١٩٨٠وە دامەزراوە و خزمەت دەکات',
+        tagline: 'هاوبەشی تەکنیکی متمانەپێکراوت',
+        personal: 'زانیاری کەسی',
+        name: 'ناوی تەواو',
+        phone: 'ژمارەی مۆبایل',
+        location: 'شوێن / لۆکەیشن',
+        'location-note': 'تکایە لە گووگڵ ماپ شوێنەکەت کۆپی بکە و لێرە دایبنێ. بەبێ لۆکەیشن ناتوانیت داواکاری بنێریت.',
+        services: 'بەشەکانی داواکردن',
+        electrical: '⚡ کارەبایی',
+        solar: '☀️ وزەی خۆر',
+        camera: '📷 کامیرا',
+        internet: '🌐 ئینتەرنێت',
+        fire: '🧯 ئاگر کوژێنەوە',
+        s1: 'سیستەمی کارەبایی سیمنس',
+        s2: 'سیستەمی کارەبایی بۆڕی',
+        s3: 'سیستەمی کارەبایی نیوە بۆڕی و سیمنس',
+        s4: 'سیستەمی سمارت هۆم',
+        s5: 'سیستەمی ئەرزی و بروسکە',
+        s6: 'کێشەم هەیە لە کارەبایاتی شوێنەکەم',
+        s7: 'دانانی سیستەمی وزەی خۆر',
+        s8: 'بەستنی سیستەمی ئینڤێنتەر و پاتری',
+        s9: 'کێشەم هەیە لە سیستەمی وزەی خۆرەکەم',
+        s10: 'پاتری یان ئینڤێنتەرەکەم ئیش ناکات',
+        s11: 'دانانی کامیرا بە سیستەمی IP',
+        s12: 'دانانی کامیرا بە سیستەمی Coc cell',
+        s13: 'دانانی کامیرای Hi Phone',
+        s14: 'کامیراکانم ئیش ناکات',
+        s15: 'دانانی سیستەمی ئینتەرنێت',
+        s16: 'دانانی سیستەمی ئەلەرم و ئاگر',
+        s17: 'سیستەمی ئەلەرم و ئاگر ئیش ناکات',
+        photos: 'وێنەی ئیشەکان',
+        'photos-note': 'ئەگەر وێنەیەکت هەیە، لە خوارەوە بەشەکان بکەرەوە و وێنەکە بار بکە.',
+        p1: 'بەستانی کارەبا – بەشی سەرەتا',
+        p2: 'بەستانی کارەبا – بەشی دوایی',
+        p3: 'بەستانی بۆردی کارەبا',
+        p4: 'بەستانی پانێڵ و ئینڤێنتەر و پاتری',
+        p5: 'بەستانی کامیرا',
+        p6: 'بەستانی ئەلەرم و ئاگر',
+        notes: 'تێبینی زیادە',
+        'notes-label': 'هەر شتێکی تر دەتەوێت پێمان بڵێیت',
+        submit: 'ناردنی داواکاری',
+        'summary-title': 'داواکاریەکەت ئامادەیە ✓',
+        'summary-note': 'دوگمەی واتسئەپ دابگرە بۆ ناردنی داواکاریەکە بۆ حاجی گروپ.',
+        contact: 'پەیوەندی',
+        summaryName: 'ناو',
+        summaryPhone: 'مۆبایل',
+        summaryLocation: 'شوێن',
+        summaryServices: 'داواکراوەکان',
+        summaryTime: 'کاتی ناردن',
+        summaryNotes: 'تێبینی',
+        alertLocation: 'تکایە لۆکەیشن دابنێ. بەبێ لۆکەیشن ناتوانیت بنێریت.',
+        alertService: 'تکایە لانیکەم یەک خزمەتگوزاری هەڵبژێرە.',
+        'wa-btn': 'ناردن بۆ واتسئەپ',
+        'new': 'داواکاری نوێ',
+        waHeader: '🔧 داواکاری نوێ – حاجی گروپ',
+        waName: 'ناو',
+        waPhone: 'مۆبایل',
+        waLocation: 'شوێن',
+        waServices: 'خزمەتگوزارییەکان',
+        waNotes: 'تێبینی',
+        waTime: 'کات'
+      },
+      en: {
+        dir: 'ltr',
+        company: 'Haji Group',
+        established: 'Haji Group Institution, established since 1980 and serving',
+        tagline: 'Your Trusted Technical Partner',
+        personal: 'Personal Information',
+        name: 'Full Name',
+        phone: 'Mobile Number',
+        location: 'Location',
+        'location-note': 'Please copy your location from Google Maps and paste it here. You cannot submit without a location.',
+        services: 'Service Request',
+        electrical: '⚡ Electrical',
+        solar: '☀️ Solar Energy',
+        camera: '📷 CCTV / Camera',
+        internet: '🌐 Internet',
+        fire: '🧯 Fire Safety',
+        s1: 'Siemens electrical system',
+        s2: 'Pipe electrical system',
+        s3: 'Half-pipe and Siemens electrical system',
+        s4: 'Smart home system',
+        s5: 'Earthing and lightning system',
+        s6: 'I have a problem with the electricity at my place',
+        s7: 'Installing solar energy system',
+        s8: 'Connecting inverter and battery system',
+        s9: 'I have a problem with my solar system',
+        s10: 'My battery or inverter does not work',
+        s11: 'Installing camera with IP system',
+        s12: 'Installing camera with Coc cell system',
+        s13: 'Installing Hi Phone camera',
+        s14: 'My cameras do not work',
+        s15: 'Installing internet system',
+        s16: 'Installing alarm and fire system',
+        s17: 'Alarm and fire system does not work',
+        photos: 'Work Photos',
+        'photos-note': 'If you have photos, expand the sections below and upload them.',
+        p1: 'Electrical installation – initial phase',
+        p2: 'Electrical installation – final phase',
+        p3: 'Electrical board installation',
+        p4: 'Panel, inverter and battery installation',
+        p5: 'Camera installation',
+        p6: 'Alarm and fire installation',
+        notes: 'Additional Notes',
+        'notes-label': 'Anything else you want to tell us',
+        submit: 'Submit Request',
+        'summary-title': 'Your request is ready ✓',
+        'summary-note': 'Tap the WhatsApp button to send the request to Haji Group.',
+        contact: 'Contact',
+        summaryName: 'Name',
+        summaryPhone: 'Mobile',
+        summaryLocation: 'Location',
+        summaryServices: 'Requested services',
+        summaryTime: 'Submitted at',
+        summaryNotes: 'Notes',
+        alertLocation: 'Please enter a location. You cannot submit without it.',
+        alertService: 'Please select at least one service.',
+        'wa-btn': 'Send via WhatsApp',
+        'new': 'New Request',
+        waHeader: '🔧 New Request – Haji Group',
+        waName: 'Name',
+        waPhone: 'Mobile',
+        waLocation: 'Location',
+        waServices: 'Services',
+        waNotes: 'Notes',
+        waTime: 'Time'
+      },
+      ar: {
+        dir: 'rtl',
+        company: 'حاجي جروب',
+        established: 'مؤسسة حاجي جروب تأسست منذ عام ١٩٨٠ وتقدم خدماتها',
+        tagline: 'شريكك التقني الموثوق',
+        personal: 'المعلومات الشخصية',
+        name: 'الاسم الكامل',
+        phone: 'رقم الموبايل',
+        location: 'الموقع / اللوكيشن',
+        'location-note': 'يرجى نسخ موقعك من خرائط جوجل ولصقه هنا. لا يمكنك الإرسال بدون موقع.',
+        services: 'أقسام الطلب',
+        electrical: '⚡ الكهرباء',
+        solar: '☀️ الطاقة الشمسية',
+        camera: '📷 الكاميرات',
+        internet: '🌐 الإنترنت',
+        fire: '🧯 إطفاء الحريق',
+        s1: 'نظام كهرباء سيمنس',
+        s2: 'نظام كهرباء أنابيب',
+        s3: 'نظام كهرباء نصف أنابيب وسيمنس',
+        s4: 'نظام المنزل الذكي',
+        s5: 'نظام التأريض والصواعق',
+        s6: 'لدي مشكلة في كهرباء المكان',
+        s7: 'تركيب نظام الطاقة الشمسية',
+        s8: 'ربط نظام الإنفيرتر والبطارية',
+        s9: 'لدي مشكلة في نظام الطاقة الشمسية',
+        s10: 'البطارية أو الإنفيرتر لا يعمل',
+        s11: 'تركيب كاميرا بنظام IP',
+        s12: 'تركيب كاميرا بنظام Coc cell',
+        s13: 'تركيب كاميرا Hi Phone',
+        s14: 'الكاميرات لا تعمل',
+        s15: 'تركيب نظام الإنترنت',
+        s16: 'تركيب نظام الإنذار والحريق',
+        s17: 'نظام الإنذار والحريق لا يعمل',
+        photos: 'صور الأعمال',
+        'photos-note': 'إذا كان لديك صور، افتح الأقسام أدناه وقم برفعها.',
+        p1: 'تركيب الكهرباء – المرحلة الأولى',
+        p2: 'تركيب الكهرباء – المرحلة النهائية',
+        p3: 'تركيب لوحة الكهرباء',
+        p4: 'تركيب الألواح والإنفيرتر والبطارية',
+        p5: 'تركيب الكاميرات',
+        p6: 'تركيب الإنذار والحريق',
+        notes: 'ملاحظات إضافية',
+        'notes-label': 'أي شيء آخر تريد إخبارنا به',
+        submit: 'إرسال الطلب',
+        'summary-title': 'طلبك جاهز ✓',
+        'summary-note': 'اضغط زر واتساب لإرسال الطلب إلى حاجي جروب.',
+        contact: 'للتواصل',
+        summaryName: 'الاسم',
+        summaryPhone: 'الموبايل',
+        summaryLocation: 'الموقع',
+        summaryServices: 'الخدمات المطلوبة',
+        summaryTime: 'وقت الإرسال',
+        summaryNotes: 'ملاحظات',
+        alertLocation: 'يرجى إدخال الموقع. لا يمكنك الإرسال بدونه.',
+        alertService: 'يرجى اختيار خدمة واحدة على الأقل.',
+        'wa-btn': 'إرسال عبر واتساب',
+        'new': 'طلب جديد',
+        waHeader: '🔧 طلب جديد – حاجي جروب',
+        waName: 'الاسم',
+        waPhone: 'الموبايل',
+        waLocation: 'الموقع',
+        waServices: 'الخدمات',
+        waNotes: 'ملاحظات',
+        waTime: 'الوقت'
+      }
+    };
+
+    const serviceKeys = {
+      electrical_siemens: 's1', electrical_pipe: 's2', electrical_halfpipe: 's3',
+      electrical_smarthome: 's4', electrical_earthing: 's5', electrical_problem: 's6',
+      solar_install: 's7', solar_inverter: 's8', solar_problem: 's9', solar_battery: 's10',
+      camera_ip: 's11', camera_coc: 's12', camera_hiphone: 's13', camera_problem: 's14',
+      internet_install: 's15', fire_install: 's16', fire_problem: 's17'
+    };
+
+    let currentLang = 'ku';
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = T[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      Object.keys(t).forEach(key => {
+        if (key === 'dir') return;
+        const el = document.getElementById('t-' + key);
+        if (el) el.textContent = t[key];
+      });
+    }
+
+    function togglePhoto(header) {
+      const body = header.nextElementSibling;
+      const chevron = header.querySelector('.chevron');
+      body.classList.toggle('open');
+      chevron.classList.toggle('open');
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const t = T[currentLang];
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!location) {
+        alert(t.alertLocation);
+        document.getElementById('location').focus();
+        return false;
+      }
+
+      const checked = Array.from(document.querySelectorAll('input[name="services"]:checked'));
+      if (checked.length === 0) {
+        alert(t.alertService);
+        return false;
+      }
+
+      const services = checked.map(c => t[serviceKeys[c.value]] || c.value);
+      const now = new Date();
+      const timeStr = now.toLocaleString(
+        currentLang === 'en' ? 'en-GB' : currentLang === 'ar' ? 'ar-IQ' : 'ckb-IQ',
+        { dateStyle: 'full', timeStyle: 'short' }
+      );
+
+      let html = '';
+      html += item(t.summaryName, name);
+      html += item(t.summaryPhone, phone);
+      html += item(t.summaryLocation, location, true);
+      html += item(t.summaryServices, '<ul>' + services.map(s => '<li>' + s + '</li>').join('') + '</ul>');
+      if (notes) html += item(t.summaryNotes, notes);
+      html += item(t.summaryTime, timeStr);
+
+      document.getElementById('summaryContent').innerHTML = html;
+      document.getElementById('summary').style.display = 'block';
+      document.getElementById('requestForm').style.display = 'none';
+
+      let msg = t.waHeader + '\n\n';
+      msg += t.waName + ': ' + name + '\n';
+      msg += t.waPhone + ': ' + phone + '\n';
+      msg += t.waLocation + ': ' + location + '\n\n';
+      msg += t.waServices + ':\n';
+      services.forEach((s, i) => { msg += (i + 1) + '. ' + s + '\n'; });
+      if (notes) msg += '\n' + t.waNotes + ': ' + notes + '\n';
+      msg += '\n' + t.waTime + ': ' + timeStr;
+
+      const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+      document.getElementById('waLink').href = waUrl;
+      document.getElementById('summary').scrollIntoView({ behavior: 'smooth' });
+      return false;
+    }
+
+    function item(label, value, breakAll) {
+      const style = breakAll ? ' style="word-break:break-all"' : '';
+      return '<div class="summary-item"><div class="summary-label">' + label +
+        '</div><div class="summary-value"' + style + '>' + value + '</div></div>';
+    }
+
+    function resetForm() {
+      document.getElementById('requestForm').reset();
+      document.getElementById('requestForm').style.display = 'block';
+      document.getElementById('summary').style.display = 'none';
+      document.querySelectorAll('.photo-body.open').forEach(el => {
+        el.classList.remove('open');
+        el.previousElementSibling.querySelector('.chevron').classList.remove('open');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    setLang('ku');
+  </script>
+</body>
+</html>
